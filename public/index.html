@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clip Finder</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #fff; text-align: center; padding: 40px 20px; }
+    input { width: 90%; max-width: 400px; padding: 12px; border-radius: 8px; border: none; margin-bottom: 16px; }
+    button { padding: 12px 24px; border-radius: 8px; border: none; background: #6c5ce7; color: white; font-size: 16px; }
+    #status { margin-top: 20px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>🎬 Clip Finder</h1>
+  <p>Paste a video link to find the best clips</p>
+  <input type="text" id="videoUrl" placeholder="https://youtube.com/..." />
+  <br/>
+  <button onclick="processVideo()">Generate Clips</button>
+  <div id="status"></div>
+
+  <script>
+    async function processVideo() {
+      const url = document.getElementById('videoUrl').value;
+      const status = document.getElementById('status');
+      if (!url) { status.innerText = "Please paste a video link"; return; }
+      status.innerText = "Processing... this may take a minute";
+    }
+  </script>
+</body>
+</html>
